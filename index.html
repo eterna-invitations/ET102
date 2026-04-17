@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <!-- Ribbon SVG Background for Text -->
+            <svg class="angel-ribbon" viewBox="0 0 600 200">
+                <defs>
+                    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(255, 77, 109, 0)" />
+                        <stop offset="25%" stop-color="rgba(255, 77, 109, 0.8)" />
+                        <stop offset="75%" stop-color="rgba(255, 179, 198, 0.8)" />
+                        <stop offset="100%" stop-color="rgba(255, 77, 109, 0)" />
+                    </linearGradient>
+                </defs>
+                <path class="ribbon-path ribbon-path-1" d="M -50,150 C 100,50 200,200 300,100 C 400,0 500,150 650,50" />
+                <path class="ribbon-path ribbon-path-2" d="M -50,50 C 150,150 250,0 350,100 C 450,200 550,50 650,150" />
+            </svg>
+            <h1 class="loader-text">Loading Invitation</h1>
+            <div class="loader-hearts">
+                <i class="fa-solid fa-heart loader-heart h1"></i>
+                <i class="fa-solid fa-heart loader-heart h2"></i>
+                <i class="fa-solid fa-heart loader-heart h3"></i>
+                <i class="fa-solid fa-heart loader-heart h4"></i>
+                <i class="fa-solid fa-heart loader-heart h5"></i>
+            </div>
+            <button id="open-invitation" class="btn btn-primary"
+                style="margin-top: 50px; opacity: 0; pointer-events: none; transition: opacity 1s ease; position: relative; z-index: 5; font-size: 1.2rem; padding: 15px 40px;">Open
+                Invitation <i class="fa-solid fa-envelope-open-text" style="margin-left: 10px;"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating Particles Container -->
+    <div id="particles-container"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="./assets/music/music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <div id="music-toggle" class="music-toggle">
+        <i class="fa-solid fa-volume-high"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h3 class="hero-subtext">We are getting married</h3>
+            <h1 class="hero-names">
+                <span id="hero-bride-name">Bride</span>
+                <span class="ampersand">&amp;</span>
+                <span id="hero-groom-name">Groom</span>
+            </h1>
+
+            <div class="countdown-container glass-panel">
+                <div class="countdown-item">
+                    <span id="days">00</span>
+                    <p>Days</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours">00</span>
+                    <p>Hours</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes">00</span>
+                    <p>Minutes</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds">00</span>
+                    <p>Seconds</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Couple Section -->
+    <section id="couple" class="couple-section section-padding">
+        <div class="container text-center reveal">
+            <h2 class="section-title">Happy Couple</h2>
+            <p class="quote" id="couple-quote">"Always and Forever."</p>
+
+            <div class="couple-grid py-4">
+                <div class="couple-card glass-panel">
+                    <div class="couple-img-wrapper">
+                        <img id="bride-img" src="" alt="Bride">
+                    </div>
+                    <h3 id="bride-name-display" class="couple-name">Bride Name</h3>
+                    <p class="couple-role">The Bride</p>
+                </div>
+                <div class="couple-card glass-panel">
+                    <div class="couple-img-wrapper">
+                        <img id="groom-img" src="" alt="Groom">
+                    </div>
+                    <h3 id="groom-name-display" class="couple-name">Groom Name</h3>
+                    <p class="couple-role">The Groom</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story-section" class="story-section section-padding bg-light hidden">
+        <div class="container text-center reveal">
+            <h2 class="section-title">Our Story</h2>
+            <div class="timeline" id="story-container">
+                <!-- Story items will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section id="event" class="event-section section-padding bg-light">
+        <div class="container text-center reveal">
+            <h2 class="section-title">When & Where</h2>
+            <div class="event-cards">
+                <div class="event-card glass-panel reveal reveal-left">
+                    <i class="fa-regular fa-calendar-days event-icon"></i>
+                    <h3>Date</h3>
+                    <p class="event-detail" id="event-date">January 1, 2027</p>
+                </div>
+                <div class="event-card glass-panel reveal reveal-bottom">
+                    <i class="fa-regular fa-clock event-icon"></i>
+                    <h3>Time</h3>
+                    <p class="event-detail" id="event-time">5:00 PM</p>
+                </div>
+                <div class="event-card glass-panel reveal reveal-right">
+                    <i class="fa-solid fa-location-dot event-icon"></i>
+                    <h3>Location</h3>
+                    <p class="event-detail" id="event-location">Grand Venue, City</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map-section" class="map-section hidden">
+        <div id="map-container" class="map-container reveal">
+            <!-- Map iframe injected by JS -->
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container text-center reveal">
+            <h2 class="section-title">Our Moments</h2>
+            <div class="gallery-grid" id="gallery-container">
+                <!-- Images will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Notices Section -->
+    <section id="notices-section" class="notices-section section-padding bg-light hidden">
+        <div class="container text-center reveal">
+            <h2 class="section-title">Important Notices</h2>
+            <div class="notices-grid" id="notices-container">
+                <!-- Notices injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <h2 class="footer-names"><span class="b-name">Bride</span> & <span class="g-name">Groom</span></h2>
+            <p class="footer-tagline">Looking forward to sharing our special day with you!</p>
+
+
+            <p style="font-size: 0.95rem; opacity: 0.9;">To design your
+                own elegant invitation</p>
+            <div class="designer-contact"
+                style=" padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+
+                <a href="https://wa.me/201120809106" target="_blank"
+                    style="color: #25D366; font-size: 1.1rem; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 8px 20px; border-radius: 30px; transition: 0.3s ease;">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> Contact on WhatsApp: 01120809106
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
