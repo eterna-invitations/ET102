@@ -1,0 +1,103 @@
+/* ----- HERO SECTION ----- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(5, 5, 5, 0.286) 0%, rgba(5, 5, 5, 0.574) 100%), radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, rgba(0,0,0,0.8) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--light-text);
+    padding: 0 20px;
+}
+
+.hero-subtext {
+    font-family: var(--body-font);
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.hero-names {
+    font-size: 7rem;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.3);
+    color: var(--primary-color);
+    background: -webkit-linear-gradient(#FBF5B7, #D4AF37, #AA771C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInDown 2s ease-out;
+}
+
+.hero-names .ampersand {
+    font-family: var(--body-font);
+    font-weight: 100;
+    font-size: 4rem;
+    margin: 0 20px;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    opacity: 0.7;
+}
+
+.countdown-container {
+    display: inline-flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 25px 50px;
+    margin-top: 30px;
+}
+
+.countdown-item {
+    text-align: center;
+    min-width: 80px;
+}
+
+.countdown-item span {
+    font-size: 3rem;
+    font-family: var(--heading-font);
+    font-weight: 400;
+    color: var(--light-text);
+    display: block;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.countdown-item p {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    color: var(--primary-color);
+}
+
+@media (max-width: 900px) {
+    .hero-names { font-size: 5rem; }
+    .hero-names .ampersand { display: block; font-size: 3rem; margin: 10px 0; }
+    .countdown-container { flex-wrap: wrap; padding: 20px; }
+    .countdown-item { flex: 1 1 40%; margin-bottom: 15px; }
+}
+
+@media (max-width: 480px) {
+    .hero-names { font-size: 3.5rem; }
+    .countdown-item span { font-size: 2.2rem; }
+}

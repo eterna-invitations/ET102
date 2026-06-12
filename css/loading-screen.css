@@ -1,0 +1,114 @@
+/* ----- LOADING SCREEN ----- */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.loader {
+    text-align: center;
+    position: relative;
+}
+
+.loader-text {
+    font-family: var(--heading-font);
+    font-size: 3rem;
+    color: var(--primary-color);
+    letter-spacing: 4px;
+    animation: glowText 2.5s infinite alternate ease-in-out;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+@keyframes glowText {
+    0% { opacity: 0.8; text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+    100% { opacity: 1; text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 10px #fff; }
+}
+
+.angel-ribbon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 200px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.ribbon-path {
+    fill: none;
+    stroke: url(#ribbonGrad);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+    animation: flowRibbon 5s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.ribbon-path-2 {
+    stroke-width: 2;
+    filter: drop-shadow(0 0 5px rgba(252, 246, 186, 0.6));
+    animation-delay: -2s;
+    animation-duration: 6s;
+}
+
+@keyframes flowRibbon {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: -1000; }
+}
+
+.loader-hearts {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.loader-heart {
+    position: absolute;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+    opacity: 0;
+    bottom: -20px;
+    animation: floatUpLoader infinite linear;
+}
+
+.loader-heart.h1 { left: 10%; font-size: 1.2rem; animation-delay: 0s; animation-duration: 4s; }
+.loader-heart.h2 { left: 30%; font-size: 0.8rem; animation-delay: 0.5s; animation-duration: 5s; opacity:0.5;}
+.loader-heart.h3 { left: 50%; font-size: 1.8rem; animation-delay: 1.2s; animation-duration: 4.5s; color: #fff;}
+.loader-heart.h4 { left: 70%; font-size: 1rem; animation-delay: 0.2s; animation-duration: 3.8s; }
+.loader-heart.h5 { left: 90%; font-size: 1.5rem; animation-delay: 1.5s; animation-duration: 5.2s; }
+
+@keyframes floatUpLoader {
+    0% { transform: translateY(0) scale(0.5) rotate(-15deg); opacity: 0; }
+    20% { opacity: 0.5; }
+    80% { opacity: 0.3; }
+    100% { transform: translateY(-150px) scale(1) rotate(45deg); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+    .loader-text { font-size: 3rem; }
+    .angel-ribbon { width: 450px; height: 150px; }
+}
+
+@media (max-width: 480px) {
+    .loader-text { font-size: 2rem; letter-spacing: 2px; }
+    .angel-ribbon { width: 300px; height: 100px; }
+}

@@ -1,0 +1,26 @@
+/* ----- PARTICLES ----- */
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -50px;
+    color: var(--primary-color);
+    opacity: 0.15;
+    animation: floatUp linear infinite;
+    z-index: 10;
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.15; }
+    100% { transform: translateY(-100vh) scale(0.3) rotate(360deg); opacity: 0; }
+}

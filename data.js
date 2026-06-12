@@ -3,8 +3,8 @@
 // Edit this object to customize the website
 // ==========================================
 const weddingData = {
-    groomName: "Magdy",
-    brideName: "Nourhan",
+    groomName: "Ahmed",
+    brideName: "Salma",
     // Date format: YYYY-MM-DDTHH:MM:SS
     date: "2026-05-23T20:00:00",
     displayDate: "May 23, 2026",

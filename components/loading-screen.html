@@ -1,0 +1,29 @@
+<!-- Loading Screen -->
+<div id="loading-screen" class="loading-screen">
+    <div class="loader">
+        <!-- Ribbon SVG Background for Text -->
+        <svg class="angel-ribbon" viewBox="0 0 600 200">
+            <defs>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="rgba(212, 175, 55, 0)" />
+                    <stop offset="25%" stop-color="rgba(212, 175, 55, 0.6)" />
+                    <stop offset="75%" stop-color="rgba(252, 246, 186, 0.4)" />
+                    <stop offset="100%" stop-color="rgba(212, 175, 55, 0)" />
+                </linearGradient>
+            </defs>
+            <path class="ribbon-path ribbon-path-1" d="M -50,150 C 100,50 200,200 300,100 C 400,0 500,150 650,50" />
+            <path class="ribbon-path ribbon-path-2" d="M -50,50 C 150,150 250,0 350,100 C 450,200 550,50 650,150" />
+        </svg>
+        <h1 class="loader-text">Loading Invitation</h1>
+        <div class="loader-hearts">
+            <i class="fa-solid fa-star loader-heart h1"></i>
+            <i class="fa-solid fa-star loader-heart h2"></i>
+            <i class="fa-solid fa-star loader-heart h3"></i>
+            <i class="fa-solid fa-star loader-heart h4"></i>
+            <i class="fa-solid fa-star loader-heart h5"></i>
+        </div>
+        <button id="open-invitation" class="btn btn-primary"
+            style="margin-top: 50px; opacity: 0; pointer-events: none; transition: opacity 1s ease; position: relative; z-index: 5; font-size: 1.2rem; padding: 15px 40px;">Open
+            Invitation <i class="fa-solid fa-envelope-open-text" style="margin-left: 10px;"></i></button>
+    </div>
+</div>

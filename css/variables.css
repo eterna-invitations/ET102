@@ -1,0 +1,13 @@
+/* ----- CSS VARIABLES ----- */
+:root {
+    --primary-color: #D4AF37; /* Luxury Gold */
+    --primary-dark: #b8972e;
+    --primary-glow: rgba(212, 175, 55, 0.4);
+    --secondary-color: #111111; /* Dark Grey/Black */
+    --accent-color: #0a0a0a; /* True Black for Contrast sections */
+    --text-color: #e0e0e0; /* Light Grey Text */
+    --light-text: #ffffff; /* Bright White */
+    --heading-font: 'Cinzel', serif;
+    --body-font: 'Montserrat', sans-serif;
+    --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}

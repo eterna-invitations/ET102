@@ -1,0 +1,16 @@
+/* ----- MAP SECTION ----- */
+.map-container {
+    width: 100%;
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 5px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    filter: invert(90%) hue-rotate(180deg) contrast(110%);
+}
